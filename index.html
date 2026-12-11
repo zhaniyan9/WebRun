@@ -1,110 +1,82 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WebRun</title>
 
     <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            font-family: Arial, sans-serif;
-            background: #ffffff;
-        }
-
-        #toolbar {
-            display: flex;
-            gap: 5px;
-            padding: 6px;
-            background: #eeeeee;
+            font-family: Arial;
+            padding: 10px;
         }
 
         input {
-            flex: 1;
-            min-width: 0;
-            padding: 7px;
-            border: 1px solid #aaaaaa;
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 10px;
         }
 
         button {
-            padding: 7px;
-            cursor: pointer;
-        }
-
-        iframe {
-            flex: 1;
             width: 100%;
-            border: none;
+            padding: 10px;
+            cursor: pointer;
         }
     </style>
 </head>
-
 <body>
 
-    <div id="toolbar">
-        <button onclick="refreshPage()">↻</button>
+    <input id="url" value="https://www.google.com">
 
-        <input
-            id="address"
-            type="text"
-            value="https://example.com"
-        >
+    <button onclick="openBrowser()">Open Browser</button>
 
-        <button onclick="navigate()">Go</button>
-    </div>
-
-    <iframe
-        id="browser"
-        src="https://example.com">
-    </iframe>
+    <p id="status"></p>
 
     <script>
         Office.onReady(function () {});
 
-        const browser = document.getElementById("browser");
-        const address = document.getElementById("address");
+        let browser;
 
-        function navigate() {
-            let url = address.value.trim();
+        function openBrowser() {
+            let url = document.getElementById("url").value.trim();
 
             if (!url.includes("://")) {
                 url = "https://" + url;
             }
 
             try {
-                const target = new URL(url);
-
-                if (target.protocol !== "https:") {
-                    alert("Enter an HTTPS website.");
-                    return;
+                if (new URL(url).protocol !== "https:") {
+                    throw new Error("HTTPS required");
                 }
 
-                address.value = target.href;
-                browser.src = target.href;
-            } catch {
-                alert("Invalid website address.");
+                if (browser) {
+                    browser.close();
+                    browser = null;
+                }
+
+                Office.context.ui.displayDialogAsync(
+                    "https://zhaniyan9.github.io/WebRun/browser.html?url=" +
+                    encodeURIComponent(url),
+                    {
+                        height: 65,
+                        width: 60,
+                        displayInIframe: false
+                    },
+                    function(result) {
+                        if (result.status === Office.AsyncResultStatus.Succeeded) {
+                            browser = result.value;
+                        } else {
+                            document.getElementById("status").textContent =
+                                result.error.message;
+                        }
+                    }
+                );
+            } catch (error) {
+                document.getElementById("status").textContent =
+                    error.message;
             }
         }
-
-        function refreshPage() {
-            browser.src = browser.src;
-        }
-
-        address.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                navigate();
-            }
-        });
     </script>
 
 </body>
