@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRun</title>
+
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+        }
+
+        #toolbar {
+            display: flex;
+            gap: 5px;
+            padding: 6px;
+            background: #eeeeee;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 7px;
+            border: 1px solid #aaaaaa;
+        }
+
+        button {
+            padding: 7px;
+            cursor: pointer;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toolbar">
+        <button onclick="refreshPage()">↻</button>
+
+        <input
+            id="address"
+            type="text"
+            value="https://example.com"
+        >
+
+        <button onclick="navigate()">Go</button>
+    </div>
+
+    <iframe
+        id="browser"
+        src="https://example.com">
+    </iframe>
+
+    <script>
+        Office.onReady(function () {});
+
+        const browser = document.getElementById("browser");
+        const address = document.getElementById("address");
+
+        function navigate() {
+            let url = address.value.trim();
+
+            if (!url.includes("://")) {
+                url = "https://" + url;
+            }
+
+            try {
+                const target = new URL(url);
+
+                if (target.protocol !== "https:") {
+                    alert("Enter an HTTPS website.");
+                    return;
+                }
+
+                address.value = target.href;
+                browser.src = target.href;
+            } catch {
+                alert("Invalid website address.");
+            }
+        }
+
+        function refreshPage() {
+            browser.src = browser.src;
+        }
+
+        address.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                navigate();
+            }
+        });
+    </script>
+
+</body>
+</html>
