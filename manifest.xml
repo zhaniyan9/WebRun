@@ -1,0 +1,33 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OfficeApp
+    xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:type="TaskPaneApp">
+
+    <Id>9265a1d7-83bd-4c21-9a43-17b3d8c2f610</Id>
+
+    <Version>1.0.0.0</Version>
+
+    <ProviderName>WebRun</ProviderName>
+
+    <DefaultLocale>en-US</DefaultLocale>
+
+    <DisplayName DefaultValue="WebRun"/>
+
+    <Description DefaultValue="Embedded website viewer for Microsoft Word."/>
+
+    <SupportUrl DefaultValue="https://github.com/zhaniyan9/WebRun"/>
+
+    <Hosts>
+        <Host Name="Document"/>
+    </Hosts>
+
+    <DefaultSettings>
+        <SourceLocation DefaultValue="https://zhaniyan9.github.io/WebRun/index.html"/>
+    </DefaultSettings>
+
+    <Permissions>Restricted</Permissions>
+
+</OfficeApp>
